@@ -401,4 +401,9 @@ html{scroll-padding-top:16px}
 .project-detail-gym .project-detail-art .status-pill{align-self:center}
 @media(max-width:850px){.project-detail-gym .project-image-frame{width:150px;height:150px!important}}
 @media(max-width:600px){.project-detail-gym .project-detail-art{grid-column:2;grid-row:1;width:100%;margin:0 0 18px}.project-detail-gym .project-image-frame{width:160px;height:160px!important}}
-.project-detail-gym .project-detail-art{grid-column:1/-1!important;grid-row:1;justify-self:center!important}
+.project-detail-gym{grid-template-columns:100px 180px minmax(0,1fr)!important}
+.project-detail-gym .project-detail-number{grid-column:1;grid-row:1}
+.project-detail-gym .project-detail-art{grid-column:2!important;grid-row:1;justify-self:start!important;margin:0}
+.project-detail-gym .project-detail-main{grid-column:3!important;grid-row:1}
+@media(max-width:850px){.project-detail-gym{grid-template-columns:35px 150px minmax(0,1fr)!important}.project-detail-gym .project-detail-art{width:150px}}
+@media(max-width:600px){.project-detail-gym{grid-template-columns:30px minmax(0,1fr)!important}.project-detail-gym .project-detail-art{grid-column:2!important;grid-row:1;width:100%;justify-self:start!important;margin:0 0 18px}.project-detail-gym .project-detail-main{grid-column:2!important;grid-row:2}}
