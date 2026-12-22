@@ -1,37 +1,4 @@
-﻿export default function AboutPage() {
-  return (
-    <div className="route-page">
-      <header className="route-header glass-card reveal">
-        <p className="section-kicker">About</p>
-        <h1>Computer Science Student | App & Web Developer</h1>
-        <p>Product intuition, clean architecture, and premium interface execution.</p>
-      </header>
-
-      <section className="about-grid">
-        <article className="glass-card about-card reveal">
-          <h2>How I Build</h2>
-          <p>
-            I focus on building clean, scalable, and user-friendly applications.
-            I enjoy working on both frontend and backend systems, ensuring smooth performance and structured architecture.
-            I prioritize maintainable code, responsive design, and practical problem-solving.
-          </p>
-          <p>
-            Typical ownership includes architecture decisions, component systems, CI quality gates, and progressive release
-            strategies with clear observability.
-          </p>
-        </article>
-
-        <article className="glass-card focus-card reveal">
-          <h3>Current Focus</h3>
-          <ul>
-            <li>Flutter application development</li>
-            <li>REST API integration</li>
-            <li>Database-driven web applications</li>
-            <li>Improving problem-solving & DSA</li>
-            <li>Learning scalable architecture patterns</li>
-          </ul>
-        </article>
-      </section>
-    </div>
-  );
+import PinSection from "../components/scroll/PinSection";
+export default function AboutPage() {
+  return <section id="about" className="route-page home-section reveal-on-scroll"><header className="page-intro"><span className="section-label">ABOUT / THE PERSON BEHIND THE WORK</span><h2 className="section-title"><span className="glitch-line glitch-light" data-text="Driven by curiosity.">Driven by curiosity.</span><br/><span className="glitch-line" data-text="Grounded in execution.">Grounded in execution.</span></h2><p>I'm Adithya J Nair, a computer science student, developer and founder who enjoys understanding how things work and turning that understanding into useful software.</p></header><section className="about-content"><PinSection className="about-lead"><span className="section-label">MY PERSPECTIVE</span><p>I enjoy the complete journey of building a product — from understanding a problem and planning a solution to writing code, testing workflows and improving the experience.</p></PinSection><div className="about-details"><article><h2 className="glitch-sub" data-text="How I approach work">How I approach work</h2><p>I value fundamentals, clear communication and maintainable engineering. I prefer understanding the reason behind a feature before deciding how to implement it. I also believe good software comes from balancing technical decisions with the needs of the people using it.</p></article><article><h2 className="glitch-sub" data-text="Beyond the code">Beyond the code</h2><p>Building HEXVAULT has given me exposure to product planning, coordinating contributors, defining workflows and thinking about how software can support real operations. It has strengthened my interest in both engineering and the wider process of building products.</p></article><article><h2 className="glitch-sub" data-text="What I'm working towards">What I'm working towards</h2><p>I'm continuing to strengthen my programming fundamentals and full-stack development skills while gaining practical experience in software engineering, product development and project coordination.</p></article></div></section></section>;
 }

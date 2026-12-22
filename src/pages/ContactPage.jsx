@@ -1,89 +1,29 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useState } from "react";
+
+const email = "adithyajnair369@gmail.com";
 
 export default function ContactPage() {
-  const timerRef = useRef(null);
-  const formRef = useRef(null);
   const [status, setStatus] = useState("");
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) {
-        window.clearTimeout(timerRef.current);
-      }
-    };
-  }, []);
-
-  const onSubmit = async (event) => {
+  const submitForm = (event) => {
     event.preventDefault();
-    setStatus("Sending...");
-
-    // Replace with your actual Access Key from web3forms.com
-    const ACCESS_KEY = "b0d95008-1085-432c-a900-2d468fc3c914";
-
-    const formData = new FormData(event.currentTarget);
-    formData.append("access_key", ACCESS_KEY);
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData
-      });
-
-      const data = await response.json();
-
-      if (data.success) {
-        setStatus("Message sent successfully! I will reply soon.");
-        event.target.reset();
-      } else {
-        console.error("Web3Forms Error:", data);
-        setStatus("Something went wrong. Please try again.");
-      }
-    } catch (error) {
-      console.error("Submit Error:", error);
-      setStatus("Failed to connect. Please check your internet.");
-    }
+    const form = new FormData(event.currentTarget);
+    const subject = encodeURIComponent(form.get("subject"));
+    const body = encodeURIComponent(`From: ${form.get("name")} (${form.get("email")})\n\n${form.get("message")}`);
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    setStatus("Your email app should open with the message ready to send.");
   };
 
-  return (
-    <div className="route-page">
-      <header className="route-header glass-card reveal">
-        <p className="section-kicker">Contact</p>
-        <h1>Contact</h1>
-        <p>Open to internships, collaborative projects, and development opportunities.</p>
-      </header>
-
-      <section className="contact-grid">
-        <article className="glass-card contact-card reveal">
-          <h2>Work With Me</h2>
-          <p>I am currently seeking internship or entry-level opportunities in web and mobile development. I’m open to collaborating on innovative projects and building scalable applications.</p>
-          <div className="contact-meta">
-            <p>Email: adithyajnair369@gmail.com</p>
-            <p>Phone: +91 9995533576</p>
-            <p>Location: Kerala, India</p>
-            <p>Timezone: IST (UTC +05:30)</p>
-            <p>GitHub: github.com/thepirate2004</p>
-          </div>
-        </article>
-
-        <article className="glass-card contact-form-panel reveal">
-          <h2>Send a Message</h2>
-          <form className="contact-form" onSubmit={onSubmit}>
-            <label htmlFor="contact-name">Name</label>
-            <input id="contact-name" name="name" type="text" required />
-
-            <label htmlFor="contact-email">Email</label>
-            <input id="contact-email" name="email" type="email" required />
-
-            <label htmlFor="contact-details">Message</label>
-            <textarea id="contact-details" name="details" rows="6" required />
-
-            <button type="submit" className="btn btn-primary">
-              Send Message
-            </button>
-            <p className="form-status" aria-live="polite">{status}</p>
-          </form>
-        </article>
-      </section>
-    </div>
-  );
+  return <div className="route-page contact-page">
+    <section className="contact-panel">
+      <div className="contact-intro"><span className="section-label">GET IN TOUCH</span><h2><span className="glitch-line glitch-light" data-text="Let's start">Let's start</span><br/><span className="glitch-line" data-text="with a conversation.">with a conversation.</span></h2><p>I'm currently open to relevant opportunities and thoughtful collaborations. Send a note and I’ll get back to you.</p><div className="contact-links"><a href={`mailto:${email}`}><span>Email</span><strong>{email}</strong><b>↗</b></a><a href="https://github.com/thepirate2004" target="_blank" rel="noreferrer"><span>GitHub</span><strong>github.com/thepirate2004</strong><b>↗</b></a><a href="https://www.linkedin.com/in/adithya-j-nair/" target="_blank" rel="noreferrer"><span>LinkedIn</span><strong>Connect professionally</strong><b>↗</b></a></div></div>
+      <form className="contact-form" onSubmit={submitForm}>
+        <label htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required maxLength="100"/>
+        <label htmlFor="contact-email">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" required maxLength="160"/>
+        <label htmlFor="contact-subject">Subject</label><input id="contact-subject" name="subject" required maxLength="140"/>
+        <label htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" rows="6" required maxLength="4000"/>
+        <button className="button button-primary" type="submit">Open email draft <span>↗</span></button>
+        <p className="form-status" aria-live="polite">{status}</p>
+      </form>
+    </section>
+  </div>;
 }
