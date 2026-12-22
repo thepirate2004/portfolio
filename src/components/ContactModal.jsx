@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function ContactModal({ isOpen, onClose }) {
   const nameRef = useRef(null);
@@ -38,7 +38,7 @@ export default function ContactModal({ isOpen, onClose }) {
           x
         </button>
 
-        <h2 id="contact-title">Project Inquiry</h2>
+        <h2 id="contact-title" className="glitch-sub" data-text="Project Inquiry">Project Inquiry</h2>
         <p>Share scope and timeline. I respond within 24 hours.</p>
 
         <form className="contact-form" onSubmit={onSubmit}>

@@ -1,155 +1,46 @@
-import { useEffect, useMemo } from "react";
-import { NavLink, useLocation } from "react-router-dom";
-import BackgroundFX from "./BackgroundFX";
-
-const navItems = [
-  { to: "/", label: "Home" },
-  { to: "/skills", label: "Skills" },
-  { to: "/projects", label: "Projects" },
-  { to: "/about", label: "About" },
-  { to: "/experience", label: "Experience" },
-  { to: "/contact", label: "Contact Page" }
-];
-
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+﻿import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import ScrollProgress from "./scroll/ScrollProgress";
 
 export default function Layout({ children }) {
   const location = useLocation();
-  const hasMotion = useMemo(() => !prefersReducedMotion(), []);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: hasMotion ? "smooth" : "auto" });
-  }, [location.pathname, hasMotion]);
-
-  useEffect(() => {
-    const revealTargets = Array.from(document.querySelectorAll(".reveal"));
-
-    if (revealTargets.length === 0) {
+    if (location.pathname !== "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return undefined;
     }
-
-    if (!hasMotion || !("IntersectionObserver" in window)) {
-      revealTargets.forEach((node) => node.classList.add("is-visible"));
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries, ref) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) {
-            return;
-          }
-
-          entry.target.classList.add("is-visible");
-          ref.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    revealTargets.forEach((target) => observer.observe(target));
-
-    return () => observer.disconnect();
-  }, [location.pathname, hasMotion]);
-
-  useEffect(() => {
-    const refractionTargets = Array.from(document.querySelectorAll(".refract"));
-
-    if (refractionTargets.length === 0) {
-      return undefined;
-    }
-
-    const onMove = (event) => {
-      const node = event.currentTarget;
-      const rect = node.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width) * 100;
-      const y = ((event.clientY - rect.top) / rect.height) * 100;
-
-      node.style.setProperty("--mx", `${x.toFixed(2)}%`);
-      node.style.setProperty("--my", `${y.toFixed(2)}%`);
-    };
-
-    const onLeave = (event) => {
-      event.currentTarget.style.setProperty("--mx", "50%");
-      event.currentTarget.style.setProperty("--my", "50%");
-    };
-
-    refractionTargets.forEach((node) => {
-      node.addEventListener("pointermove", onMove);
-      node.addEventListener("pointerleave", onLeave);
+    const targetId = location.hash.replace(/^#/, "") || "home";
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.pathname, location.hash]);
 
-    return () => {
-      refractionTargets.forEach((node) => {
-        node.removeEventListener("pointermove", onMove);
-        node.removeEventListener("pointerleave", onLeave);
+  useEffect(() => {
+    if (location.pathname !== "/") return undefined;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && "IntersectionObserver" in window) document.documentElement.classList.add("motion-ready");
+    else document.querySelectorAll(".reveal-on-scroll").forEach((section) => section.classList.add("is-visible"));
+    const revealItems = Array.from(document.querySelectorAll(".reveal-on-scroll"));
+    const isMobile = window.matchMedia("(max-width: 600px)").matches;
+    const observer = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
       });
+    }, { rootMargin: isMobile ? "0px 0px -2% 0px" : "0px 0px -8% 0px", threshold: isMobile ? 0.03 : 0.15 }) : null;
+    revealItems.forEach((item) => observer?.observe(item));
+    return () => {
+      observer?.disconnect();
+      document.documentElement.classList.remove("motion-ready");
     };
   }, [location.pathname]);
 
-  useEffect(() => {
-    if (!hasMotion) {
-      return undefined;
-    }
-
-    const layers = Array.from(document.querySelectorAll(".parallax-layer"));
-
-    if (layers.length === 0) {
-      return undefined;
-    }
-
-    const onPointerMove = (event) => {
-      const offsetX = event.clientX / window.innerWidth - 0.5;
-      const offsetY = event.clientY / window.innerHeight - 0.5;
-
-      layers.forEach((layer) => {
-        const depth = Number(layer.dataset.depth || 8);
-        layer.style.setProperty("--px", `${(offsetX * depth).toFixed(2)}px`);
-        layer.style.setProperty("--py", `${(offsetY * depth).toFixed(2)}px`);
-      });
-    };
-
-    const resetLayers = () => {
-      layers.forEach((layer) => {
-        layer.style.setProperty("--px", "0px");
-        layer.style.setProperty("--py", "0px");
-      });
-    };
-
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerout", resetLayers);
-
-    return () => {
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerout", resetLayers);
-    };
-  }, [hasMotion]);
-
-  return (
-    <div className="app-shell">
-      <BackgroundFX hasMotion={hasMotion} />
-
-      <header className="top-nav glass-card reveal">
-        <NavLink className="brand" to="/">
-          ADITHYA.DEV
-        </NavLink>
-
-        <nav aria-label="Primary" className="nav-links">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-      </header>
-
-      <main className="page-wrap">{children}</main>
-    </div>
-  );
+  return <div className="app-shell">
+    <ScrollProgress />
+    <Link className="skip-link" to={{ pathname: "/", hash: "#home" }}>Skip to content</Link>
+    <main id="main-content" className="page-wrap">{children}</main>
+    <footer className="site-footer"><span>© 2027 Adithya J Nair</span><span>Designed with intent. Built with purpose.</span><a href="https://github.com/thepirate2004" target="_blank" rel="noreferrer">GitHub</a><Link to={{ pathname: "/", hash: "#home" }}>Back to top</Link></footer>
+  </div>;
 }
