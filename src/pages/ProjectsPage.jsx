@@ -1,57 +1,11 @@
-﻿const projects = [
-  {
-    title: "QuantumDash Analytics",
-    copy: "Real-time telemetry dashboard with edge caching and anomaly detection for IoT fleets.",
-    stack: ["Next.js", "WebSockets", "Redis"],
-    preview: "preview-a",
-    span: "span-lg"
-  },
-  {
-    title: "Pulse Commerce",
-    copy: "Composable storefront with instant checkout and adaptive recommendation engine.",
-    stack: ["React", "Node", "Stripe"],
-    preview: "preview-b",
-    span: "span-sm"
-  },
-  {
-    title: "Orbit Docs",
-    copy: "Collaborative editor with presence cursors, revision graph, and role-governed workflows.",
-    stack: ["TypeScript", "CRDT", "Prisma"],
-    preview: "preview-c",
-    span: "span-sm"
-  },
-  {
-    title: "Nexus FinOps",
-    copy: "Financial operations suite automating reconciliation, invoice intelligence, and forecasting.",
-    stack: ["Vue", "Python", "PostgreSQL"],
-    preview: "preview-d",
-    span: "span-lg"
-  }
+import CounterAnimation from "../components/scroll/CounterAnimation";
+const projects = [
+  { number: "01", title: "Mint.Hex", image: "/images/minthex.png", category: "Retail POS & ERP", status: "Active client project", description: "A retail management solution designed to support billing and everyday store operations. The platform is being used in a multi-shop client environment.", features: ["Point-of-sale and billing workflows", "Multi-shop operational support", "Retail management capabilities"], note: "Active client project" },
+  { number: "02", title: "Dine.Hex", image: "/images/dinehex.png", category: "Restaurant Management SaaS", status: "Under development", description: "A restaurant management platform bringing customer QR ordering, billing, kitchen order handling and operational tools into one system. It is under development and is not yet in production.", features: ["QR-based customer ordering", "Billing and kitchen order workflows", "Owner, manager and staff modules"], note: "Not yet in production" },
+  { number: "03", title: "Workforce OS", image: "/images/hexvault.png", category: "Internal Workforce Management", status: "Development completed", description: "An internal HEXVAULT platform designed to coordinate attendance and task progress across company roles. It is intended for internal use within HEXVAULT.", features: ["Role-based access and team structure", "Attendance management", "Task progress tracking"], note: "Internal HEXVAULT platform" },
+  { number: "04", title: "Gym.Hex", image: "/images/GYM.HEX.png", category: "Gym Management", status: "Under development", description: "A gym management product currently being developed, with a focus on organizing gym administration and membership-related workflows.", features: ["Gym operations concept", "Membership workflow direction", "Product development in progress"], note: "Under development" }
 ];
 
 export default function ProjectsPage() {
-  return (
-    <div className="route-page">
-      <header className="route-header glass-card reveal">
-        <p className="section-kicker">Selected Work</p>
-        <h1>Asymmetric Project Grid</h1>
-        <p>High-contrast previews, layered blur states, and interactive glass lift on hover.</p>
-      </header>
-
-      <section className="projects-grid">
-        {projects.map((project) => (
-          <article key={project.title} className={`project-card glass-card refract reveal ${project.span}`}>
-            <div className={`project-preview ${project.preview}`} />
-            <h3>{project.title}</h3>
-            <p>{project.copy}</p>
-            <ul>
-              {project.stack.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </section>
-    </div>
-  );
+  return <section id="projects" className="route-page home-section"><header className="page-intro"><span className="section-label">SELECTED WORK / 2026—27 · <CounterAnimation value={4} suffix=" products"/></span><h2 className="section-title"><span className="glitch-line glitch-light" data-text="Products built around">Products built around</span><br/><span className="glitch-line" data-text="real-world needs.">real-world needs.</span></h2><p>A selection of software initiatives and products I have contributed to through HEXVAULT. Each project is presented with its actual development status.</p></header><div className="project-detail-list">{projects.map(project => <article className={`project-detail${project.title === "Gym.Hex" ? " project-detail-gym" : ""}`} key={project.title}><div className="project-detail-number">{project.number}</div><div className={`project-detail-art${project.title === "Gym.Hex" ? " project-detail-logo" : ""}`}><div className="project-image-frame"><img src={project.image} alt={`${project.title} project preview`} loading="lazy" decoding="async" style={project.title === "Gym.Hex" ? { objectFit: "contain" } : undefined}/></div><span className="status-pill">{project.status}</span></div><div className="project-detail-main reveal-on-scroll"><div className="project-detail-head"><div><span className="project-type">{project.category}</span><h2 className="glitch-sub" data-text={project.title}>{project.title}</h2></div></div><p>{project.description}</p><div className="feature-list">{project.features.map(feature => <span key={feature}>↗ {feature}</span>)}</div><small>{project.note}</small></div></article>)}</div></section>;
 }
