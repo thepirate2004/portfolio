@@ -394,3 +394,10 @@ html{scroll-padding-top:16px}
 .contact-page .contact-form textarea{min-height:92px;height:92px;padding:10px 12px}
 .contact-page .contact-form .button{margin-top:6px}
 @media(max-width:850px){.contact-page{min-height:0}.contact-page .contact-panel{min-height:0;padding:36px 0 60px;align-items:start}}
+/* Gym.Hex uses a square, fully visible logo with its badge below */
+.project-detail-gym .project-detail-art{display:flex!important;flex-direction:column;align-items:center;justify-self:center;height:auto!important;min-height:0;overflow:visible!important;margin:0 0 24px}
+.project-detail-gym .project-image-frame{width:180px;height:180px!important;aspect-ratio:1;flex:none}
+.project-detail-gym .project-image-frame img{object-fit:contain!important;object-position:center;background:#080808}
+.project-detail-gym .project-detail-art .status-pill{align-self:center}
+@media(max-width:850px){.project-detail-gym .project-image-frame{width:150px;height:150px!important}}
+@media(max-width:600px){.project-detail-gym .project-detail-art{grid-column:2;grid-row:1;width:100%;margin:0 0 18px}.project-detail-gym .project-image-frame{width:160px;height:160px!important}}
