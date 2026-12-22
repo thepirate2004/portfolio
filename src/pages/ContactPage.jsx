@@ -7,10 +7,15 @@ export default function ContactPage() {
   const submitForm = (event) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(form.get("subject"));
-    const body = encodeURIComponent(`From: ${form.get("name")} (${form.get("email")})\n\n${form.get("message")}`);
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-    setStatus("Your email app should open with the message ready to send.");
+    const params = new URLSearchParams({
+      view: "cm",
+      fs: "1",
+      to: email,
+      su: form.get("subject"),
+      body: `From: ${form.get("name")} (${form.get("email")})\n\n${form.get("message")}`,
+    });
+    window.open(`https://mail.google.com/mail/?${params.toString()}`, "_blank", "noopener,noreferrer");
+    setStatus("A Gmail draft was opened. If it didn’t open, email me directly at adithyajnair369@gmail.com.");
   };
 
   return <div className="route-page contact-page">
@@ -21,7 +26,7 @@ export default function ContactPage() {
         <label htmlFor="contact-email">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" required maxLength="160"/>
         <label htmlFor="contact-subject">Subject</label><input id="contact-subject" name="subject" required maxLength="140"/>
         <label htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" rows="6" required maxLength="4000"/>
-        <button className="button button-primary" type="submit">Open email draft <span>↗</span></button>
+        <button className="button button-primary" type="submit">Open Gmail draft <span>↗</span></button>
         <p className="form-status" aria-live="polite">{status}</p>
       </form>
     </section>

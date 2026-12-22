@@ -401,3 +401,4 @@ html{scroll-padding-top:16px}
 .project-detail-gym .project-detail-art .status-pill{align-self:center}
 @media(max-width:850px){.project-detail-gym .project-image-frame{width:150px;height:150px!important}}
 @media(max-width:600px){.project-detail-gym .project-detail-art{grid-column:2;grid-row:1;width:100%;margin:0 0 18px}.project-detail-gym .project-image-frame{width:160px;height:160px!important}}
+.project-detail-gym .project-detail-art{grid-column:1/-1!important;grid-row:1;justify-self:center!important}
